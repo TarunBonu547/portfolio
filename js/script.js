@@ -470,10 +470,10 @@
 
   if (projectTrack && prev && next) {
     let current = 0;
-    const projectNames = ['CUSTOMER AI'];
+    const projectNames = ['SYNC SOUND', 'VARNAM BANGLES', 'CUSTOMER AI'];
 
     function updateSlider() {
-      projectTrack.style.transform = 'translateX(-' + (current * 50) + '%)';
+      projectTrack.style.transform = 'translateX(-' + (current * (100 / projectNames.length)) + '%)';
       prev.disabled = current === 0;
       next.disabled = current === projectNames.length - 1;
       slideInfo.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(projectNames.length).padStart(2, '0') + ' — ' + projectNames[current];

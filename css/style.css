@@ -4384,12 +4384,12 @@ button:focus-visible {
 
 .showcase .project-track {
   display: flex;
-  width: 200%;
+  width: 300%;
   transition: transform .9s cubic-bezier(.77,0,.175,1);
 }
 
 .showcase .project {
-  width: 50%;
+  width: 33.3333%;
   flex-shrink: 0;
   padding-right: 25px;
 }
