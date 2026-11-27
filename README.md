@@ -1,6 +1,6 @@
 # Tarun Bonu — Developer Portfolio
 
-A premium, editorial-style personal portfolio built with vanilla HTML, CSS, and JavaScript.
+A minimal, animated personal portfolio built with vanilla HTML, CSS, and JavaScript.
 
 ## Structure
 
@@ -31,6 +31,6 @@ Open `index.html` in a browser. No build step or server is required.
 
 ## Fonts
 
-- **Inter** — headings and body text
-- **Space Grotesk** — display typography
-- **IBM Plex Mono** — technical labels and metadata
+- **Outfit** — headings and body text
+- **DM Mono** — technical labels and metadata
+- **Zen Kaku Gothic New** — hero eyebrow and Indian-language transliterations

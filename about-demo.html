@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me — Animation Demo</title>
+
+  <style>
+    :root {
+      --ink: #15171f;
+      --muted: #737b8b;
+      --blue: #3d5eff;
+      --blue-soft: #edf0ff;
+      --line: #e1e5ef;
+      --white: rgba(255, 255, 255, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 24px;
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 5% 75%, rgba(91, 122, 255, 0.13), transparent 35%),
+        radial-gradient(ellipse at 95% 85%, rgba(180, 150, 255, 0.13), transparent 32%),
+        #f7f8fc;
+    }
+
+    .about {
+      width: min(1450px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(48px, 9vw, 140px);
+      align-items: start;
+      padding: 36px 0;
+    }
+
+    .about-heading {
+      position: sticky;
+      top: 40px;
+    }
+
+    .eyebrow {
+      margin: 0 0 24px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(46px, 5.2vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.065em;
+    }
+
+    .about-content {
+      min-width: 0;
+    }
+
+    .intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(17px, 1.35vw, 22px);
+      line-height: 1.9;
+    }
+
+    .intro strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0 46px;
+    }
+
+    .skill {
+      padding: 14px 21px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: #687184;
+      font-size: 15px;
+      line-height: 1.2;
+      box-shadow: 0 3px 12px rgba(35, 45, 80, 0.015);
+      transition:
+        transform 240ms ease,
+        border-color 240ms ease,
+        background 240ms ease,
+        color 240ms ease,
+        box-shadow 240ms ease;
+    }
+
+    .skill:hover {
+      transform: translateY(-4px);
+      border-color: rgba(61, 94, 255, 0.3);
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 10px 24px rgba(61, 94, 255, 0.09);
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 36px;
+      padding-top: 34px;
+      border-top: 1px solid var(--line);
+    }
+
+    .detail-label {
+      margin: 0 0 10px;
+      color: #9aa2b2;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 38px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 18px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        border-color 220ms ease,
+        background 220ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      border-color: #cbd3ff;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(35, 45, 80, 0.08);
+    }
+
+    .button:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .button-primary {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 8px 20px rgba(61, 94, 255, 0.18);
+    }
+
+    .button-primary:hover {
+      border-color: #304ee8;
+      background: #304ee8;
+      color: white;
+      box-shadow: 0 12px 28px rgba(61, 94, 255, 0.25);
+    }
+
+    .button svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+
+    a:focus-visible {
+      outline: 3px solid rgba(61, 94, 255, 0.45);
+      outline-offset: 4px;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 700ms ease,
+        transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skills .skill {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 500ms ease,
+        transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1),
+        border-color 240ms ease,
+        background 240ms ease,
+        color 240ms ease,
+        box-shadow 240ms ease;
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .skills.is-visible .skill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skills.is-visible .skill:hover {
+      transform: translateY(-4px);
+    }
+
+    @media (max-width: 850px) {
+      .about {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .about-heading {
+        position: static;
+      }
+
+      h1 {
+        font-size: clamp(44px, 9vw, 68px);
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 28px 18px;
+      }
+
+      .about {
+        gap: 30px;
+        padding: 18px 0;
+      }
+
+      .eyebrow {
+        margin-bottom: 18px;
+        font-size: 11px;
+      }
+
+      .skills {
+        gap: 9px;
+        margin: 26px 0 34px;
+      }
+
+      .skill {
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+
+      .details {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-top: 28px;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        margin-top: 30px;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal,
+      .skills .skill {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="about">
+    <section class="about-heading reveal" style="--delay: 0ms">
+      <p class="eyebrow">A Little About Me / 02</p>
+      <h1>Learning.<br />Making.<br />Improving.</h1>
+    </section>
+
+    <section class="about-content">
+      <p class="intro reveal" style="--delay: 100ms">
+        I’m a Computer Science student interested in
+        <strong>AI/ML, full-stack development, and building useful products.</strong>
+        I enjoy moving from an idea to a working prototype, then refining the details
+        that make it feel right.
+      </p>
+
+      <div class="skills reveal" style="--delay: 180ms" aria-label="Technical skills">
+        <span class="skill" style="--delay: 0ms">Python</span>
+        <span class="skill" style="--delay: 60ms">Java</span>
+        <span class="skill" style="--delay: 120ms">JavaScript</span>
+        <span class="skill" style="--delay: 180ms">React</span>
+        <span class="skill" style="--delay: 240ms">Machine Learning</span>
+        <span class="skill" style="--delay: 300ms">SQL</span>
+        <span class="skill" style="--delay: 360ms">Spring Boot</span>
+        <span class="skill" style="--delay: 420ms">PostgreSQL</span>
+        <span class="skill" style="--delay: 480ms">Git</span>
+      </div>
+
+      <div class="details reveal" style="--delay: 260ms">
+        <div>
+          <p class="detail-label">Currently</p>
+          <p class="detail-value">B.Tech CSE Student</p>
+        </div>
+        <div>
+          <p class="detail-label">College</p>
+          <p class="detail-value">Gokaraju Rangaraju College of Engineering</p>
+        </div>
+        <div>
+          <p class="detail-label">CGPA</p>
+          <p class="detail-value">8.95 / 10</p>
+        </div>
+        <div>
+          <p class="detail-label">Location</p>
+          <p class="detail-value">Hyderabad, India</p>
+        </div>
+      </div>
+
+      <nav class="actions reveal" style="--delay: 340ms" aria-label="Profile links">
+        <!-- Replace resume.pdf with your actual resume file or URL. -->
+        <a class="button button-primary" href="resume.pdf" target="_blank" rel="noreferrer">
+          View resume
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <a class="button" href="resume.pdf" download>
+          Download resume
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <!-- Replace with your own LeetCode profile URL. -->
+        <a class="button" href="https://leetcode.com/" target="_blank" rel="noreferrer">
+          180+ LeetCode problems
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <!-- Replace with the actual hackathon certificate or post URL. -->
+        <a class="button" href="https://example.com/" target="_blank" rel="noreferrer">
+          3rd Place — College-level Hackathon
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    } else {
+      const observer = new IntersectionObserver((entries, observerInstance) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observerInstance.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -30px 0px"
+      });
+
+      revealItems.forEach((item) => observer.observe(item));
+    }
+  </script>
+</body>
+</html>
