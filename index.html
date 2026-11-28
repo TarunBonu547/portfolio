@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261127-1617">
+    <link rel="stylesheet" href="css/style.css?v=20261128-0453">
     <noscript><style>.project { opacity: 1; translate: none; transform: none; }</style></noscript>
 </head>
 <body>
@@ -25,23 +25,29 @@
     <div class="page">
         <div class="wrap">
             <header class="site-header">
-                <a class="brand" href="#home" aria-label="Tarun Bonu home">TB<span>.</span></a>
+                <div class="header-inner">
+                    <a class="brand" href="#home" aria-label="Tarun Bonu home">TB<span class="brand-dot">.</span></a>
 
-                <nav class="site-nav" aria-label="Main navigation">
-                    <a href="#work">Work</a>
-                    <a href="#about">About</a>
-                    <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
-                </nav>
+                    <div class="header-identity">
+                    </div>
+
+                    <nav class="site-nav header-nav" aria-label="Main navigation">
+                        <a class="nav-link" href="#work">Work</a>
+                        <a class="nav-link" href="#about">About</a>
+                        <a class="nav-contact header-cta" href="#contact">
+                            <span>Let’s talk</span>
+                            <span class="cta-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </nav>
+                </div>
             </header>
 
             <main id="main">
                 <section class="hero" id="home">
-                    <div class="top-border" aria-hidden="true"></div>
-
                     <div class="hero-content">
                         <p class="eyebrow">
                             <span class="status-dot" aria-hidden="true"></span>
-                            B.Tech CSE · AI/ML
+                            B.Tech CSE Student
                         </p>
 
                         <section class="name-layout" id="nameLayout" aria-label="Tarun Bonu">
