@@ -4,8 +4,6 @@
     const revealElements = document.querySelectorAll('.reveal');
     const projectsContainer = document.querySelector('.projects');
     const projectCards = document.querySelectorAll('.project');
-    const credentialsContainer = document.querySelector('.credentials');
-    const credentialRows = document.querySelectorAll('.credential');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     let revealObserver = null;
@@ -56,45 +54,6 @@
 
     projectCards.forEach(setupProjectCard);
 
-    const readyCredentialRows = new WeakSet();
-
-    function setupCredentialRow(row) {
-        if (readyCredentialRows.has(row)) return;
-        readyCredentialRows.add(row);
-
-        const rows = credentialsContainer ? Array.from(credentialsContainer.querySelectorAll('.credential')) : [];
-        const index = Math.max(0, rows.indexOf(row));
-        row.style.setProperty('--delay', (index * 90) + 'ms');
-
-        if (revealObserver) {
-            revealObserver.observe(row);
-        } else {
-            row.classList.add('visible');
-        }
-    }
-
-    credentialRows.forEach(setupCredentialRow);
-
-    if (credentialsContainer && 'MutationObserver' in window) {
-        const credentialObserver = new MutationObserver(function (mutations) {
-            mutations.forEach(function (mutation) {
-                mutation.addedNodes.forEach(function (node) {
-                    if (!(node instanceof Element)) return;
-
-                    if (node.matches('.credential')) {
-                        setupCredentialRow(node);
-                    }
-                    node.querySelectorAll('.credential').forEach(setupCredentialRow);
-                });
-            });
-        });
-
-        credentialObserver.observe(credentialsContainer, {
-            childList: true,
-            subtree: true
-        });
-    }
-
     if (projectsContainer && 'MutationObserver' in window) {
         const projectObserver = new MutationObserver(function (mutations) {
             mutations.forEach(function (mutation) {
@@ -113,6 +72,117 @@
             childList: true,
             subtree: true
         });
+    }
+
+    const certCarousel = document.getElementById('certCarousel');
+
+    if (certCarousel) {
+        const cards = Array.from(certCarousel.querySelectorAll('.cert-card'));
+        const prevButton = certCarousel.querySelector('#certPrev');
+        const nextButton = certCarousel.querySelector('#certNext');
+        const currentLabel = certCarousel.querySelector('#certCurrent');
+        const totalLabel = certCarousel.querySelector('#certTotal');
+        const interval = 5000;
+        let activeIndex = 0;
+        let timer = null;
+        let hovering = false;
+        let focusWithin = false;
+
+        totalLabel.textContent = String(cards.length).padStart(2, '0');
+
+        function updateCards() {
+            cards.forEach(function (card, index) {
+                const position = (index - activeIndex + cards.length) % cards.length;
+                const isActive = position === 0;
+                card.dataset.position = String(position);
+                card.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+                card.toggleAttribute('inert', !isActive);
+            });
+
+            currentLabel.textContent = String(activeIndex + 1).padStart(2, '0');
+        }
+
+        function nextCard() {
+            activeIndex = (activeIndex + 1) % cards.length;
+            updateCards();
+        }
+
+        function previousCard() {
+            activeIndex = (activeIndex - 1 + cards.length) % cards.length;
+            updateCards();
+        }
+
+        function stopAutoplay() {
+            if (timer) {
+                window.clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function startAutoplay() {
+            stopAutoplay();
+
+            if (reduceMotion || hovering || focusWithin || document.hidden) return;
+
+            timer = window.setInterval(nextCard, interval);
+        }
+
+        prevButton.addEventListener('click', function () {
+            previousCard();
+            startAutoplay();
+        });
+
+        nextButton.addEventListener('click', function () {
+            nextCard();
+            startAutoplay();
+        });
+
+        certCarousel.addEventListener('mouseenter', function () {
+            hovering = true;
+            stopAutoplay();
+        });
+
+        certCarousel.addEventListener('mouseleave', function () {
+            hovering = false;
+            startAutoplay();
+        });
+
+        certCarousel.addEventListener('focusin', function () {
+            focusWithin = true;
+            stopAutoplay();
+        });
+
+        certCarousel.addEventListener('focusout', function (event) {
+            if (!certCarousel.contains(event.relatedTarget)) {
+                focusWithin = false;
+                startAutoplay();
+            }
+        });
+
+        certCarousel.addEventListener('keydown', function (event) {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+            event.preventDefault();
+
+            if (event.key === 'ArrowLeft') {
+                previousCard();
+            } else {
+                nextCard();
+            }
+
+            startAutoplay();
+        });
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) {
+                stopAutoplay();
+            } else {
+                startAutoplay();
+            }
+        });
+
+        updateCards();
+        startAutoplay();
     }
 
     const tiltFrames = new WeakMap();

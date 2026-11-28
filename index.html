@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261128-0453">
+    <link rel="stylesheet" href="css/style.css?v=20261128-0610">
     <noscript><style>.project { opacity: 1; translate: none; transform: none; }</style></noscript>
 </head>
 <body>
@@ -275,71 +275,93 @@
                         </p>
                     </div>
 
-                    <div class="credentials">
-                        <article class="credential" style="--delay: 0ms">
-                            <span class="credential-number">01</span>
-                            <div class="credential-info">
-                                <span class="credential-title">Generative AI, Deep Learning &amp; Language Models</span>
-                                <span class="credential-meta">EduSkills Academy · June 10, 2026 · 8 weeks</span>
-                            </div>
-                            <a class="credential-arrow" href="assets/certificates/EduSkills_Gen_AI.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Generative AI certificate">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </a>
-                        </article>
+                    <div class="cert-carousel" id="certCarousel" role="region" aria-roledescription="carousel" aria-label="Certifications">
+                        <div class="cert-stage" id="certStage" aria-live="off">
+                            <div class="cert-stack" id="certStack">
+                                <article class="cert-card" data-position="0" role="group" aria-roledescription="slide" aria-label="1 of 5" aria-hidden="false">
+                                    <div class="cert-card-top">
+                                        <div class="cert-icon" aria-hidden="true">✳</div>
+                                        <span class="cert-label">Certification</span>
+                                    </div>
+                                    <h3 class="cert-card-title">Generative AI, Deep Learning &amp; Language Models</h3>
+                                    <p class="cert-card-meta">EduSkills Academy · June 10, 2026</p>
+                                    <div class="cert-card-footer">
+                                        <span>8 weeks</span>
+                                        <a class="cert-card-link" href="assets/certificates/EduSkills_Gen_AI.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Generative AI certificate">
+                                            View certificate <span aria-hidden="true">↗</span>
+                                        </a>
+                                    </div>
+                                </article>
 
-                        <article class="credential" style="--delay: 90ms">
-                            <span class="credential-number">02</span>
-                            <div class="credential-info">
-                                <span class="credential-title">AWS Academy Graduate — Generative AI Foundations</span>
-                                <span class="credential-meta">AWS Academy · August 16, 2026 · 12 hours</span>
-                            </div>
-                            <a class="credential-arrow" href="assets/certificates/Amazon_Gen_AI.pdf" target="_blank" rel="noopener noreferrer" aria-label="View AWS Generative AI certificate">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </a>
-                        </article>
+                                <article class="cert-card" data-position="1" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true" inert>
+                                    <div class="cert-card-top">
+                                        <div class="cert-icon" aria-hidden="true">⌘</div>
+                                        <span class="cert-label">Certification</span>
+                                    </div>
+                                    <h3 class="cert-card-title">AWS Academy Graduate — Generative AI Foundations</h3>
+                                    <p class="cert-card-meta">AWS Academy · August 16, 2026</p>
+                                    <div class="cert-card-footer">
+                                        <span>12 hours</span>
+                                        <a class="cert-card-link" href="assets/certificates/Amazon_Gen_AI.pdf" target="_blank" rel="noopener noreferrer" aria-label="View AWS Generative AI certificate">
+                                            View certificate <span aria-hidden="true">↗</span>
+                                        </a>
+                                    </div>
+                                </article>
 
-                        <article class="credential" style="--delay: 180ms">
-                            <span class="credential-number">03</span>
-                            <div class="credential-info">
-                                <span class="credential-title">AWS Academy Graduate — Machine Learning Foundations</span>
-                                <span class="credential-meta">AWS Academy · August 11, 2026 · 20 hours</span>
-                            </div>
-                            <a class="credential-arrow" href="assets/certificates/Amazon_Machine_learning.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Machine Learning Foundations certificate">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </a>
-                        </article>
+                                <article class="cert-card" data-position="2" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true" inert>
+                                    <div class="cert-card-top">
+                                        <div class="cert-icon" aria-hidden="true">◈</div>
+                                        <span class="cert-label">Certification</span>
+                                    </div>
+                                    <h3 class="cert-card-title">AWS Academy Graduate — Machine Learning Foundations</h3>
+                                    <p class="cert-card-meta">AWS Academy · August 11, 2026</p>
+                                    <div class="cert-card-footer">
+                                        <span>20 hours</span>
+                                        <a class="cert-card-link" href="assets/certificates/Amazon_Machine_learning.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Machine Learning Foundations certificate">
+                                            View certificate <span aria-hidden="true">↗</span>
+                                        </a>
+                                    </div>
+                                </article>
 
-                        <article class="credential" style="--delay: 270ms">
-                            <span class="credential-number">04</span>
-                            <div class="credential-info">
-                                <span class="credential-title">AWS Academy Graduate — Machine Learning for Natural Language Processing</span>
-                                <span class="credential-meta">AWS Academy · August 16, 2026 · 20 hours</span>
-                            </div>
-                            <a class="credential-arrow" href="assets/certificates/Amazon_Natural_Language_Processing.pdf" target="_blank" rel="noopener noreferrer" aria-label="View NLP certificate">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </a>
-                        </article>
+                                <article class="cert-card" data-position="3" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true" inert>
+                                    <div class="cert-card-top">
+                                        <div class="cert-icon" aria-hidden="true">◎</div>
+                                        <span class="cert-label">Certification</span>
+                                    </div>
+                                    <h3 class="cert-card-title">AWS Academy Graduate — Machine Learning for Natural Language Processing</h3>
+                                    <p class="cert-card-meta">AWS Academy · August 16, 2026</p>
+                                    <div class="cert-card-footer">
+                                        <span>20 hours</span>
+                                        <a class="cert-card-link" href="assets/certificates/Amazon_Natural_Language_Processing.pdf" target="_blank" rel="noopener noreferrer" aria-label="View NLP certificate">
+                                            View certificate <span aria-hidden="true">↗</span>
+                                        </a>
+                                    </div>
+                                </article>
 
-                        <article class="credential" style="--delay: 360ms">
-                            <span class="credential-number">05</span>
-                            <div class="credential-info">
-                                <span class="credential-title">Oracle Academy — Database Programming with SQL</span>
-                                <span class="credential-meta">Oracle Academy · July 25, 2026</span>
+                                <article class="cert-card" data-position="4" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true" inert>
+                                    <div class="cert-card-top">
+                                        <div class="cert-icon" aria-hidden="true">⌘</div>
+                                        <span class="cert-label">Certification</span>
+                                    </div>
+                                    <h3 class="cert-card-title">Oracle Academy — Database Programming with SQL</h3>
+                                    <p class="cert-card-meta">Oracle Academy · July 25, 2026</p>
+                                    <div class="cert-card-footer">
+                                        <span>SQL Certification</span>
+                                        <a class="cert-card-link" href="assets/certificates/Bonu%20Tarun_Database_Programming_with_SQL_%E2%80%93_English_Award_Of_Completion_on_the_25th_of_July__2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Oracle SQL certificate">
+                                            View certificate <span aria-hidden="true">↗</span>
+                                        </a>
+                                    </div>
+                                </article>
                             </div>
-                            <a class="credential-arrow" href="assets/certificates/Bonu%20Tarun_Database_Programming_with_SQL_%E2%80%93_English_Award_Of_Completion_on_the_25th_of_July__2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Oracle SQL certificate">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </a>
-                        </article>
+                        </div>
+
+                        <div class="cert-controls">
+                            <button class="cert-nav-btn" id="certPrev" type="button" aria-label="Previous certification">←</button>
+                            <div class="cert-counter" aria-hidden="true">
+                                <strong id="certCurrent">01</strong> / <span id="certTotal">05</span>
+                            </div>
+                            <button class="cert-nav-btn" id="certNext" type="button" aria-label="Next certification">→</button>
+                        </div>
                     </div>
                 </section>
 
@@ -435,6 +457,6 @@
         </div>
     </div>
 
-    <script src="js/script.js?v=20261127-1603"></script>
+    <script src="js/script.js?v=20261128-0608"></script>
 </body>
 </html>

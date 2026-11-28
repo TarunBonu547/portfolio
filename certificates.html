@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificates Carousel Demo</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
+
+    :root {
+      --ivory: #F3EEE6;
+      --sage: #D8DDD1;
+      --mauve: #C9C0CA;
+      --clay: #C4A99A;
+      --charcoal: #514C48;
+
+      --text: #514C48;
+      --muted: #827B75;
+      --card: #FBF8F2;
+      --border: rgba(81, 76, 72, 0.14);
+      --shadow: rgba(81, 76, 72, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 40px 20px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(216, 221, 209, 0.72), transparent 34%),
+        radial-gradient(circle at 88% 85%, rgba(201, 192, 202, 0.55), transparent 36%),
+        var(--ivory);
+      font-family: "Outfit", sans-serif;
+    }
+
+    .certificates-section {
+      width: min(1100px, 100%);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+      color: #81776F;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.65;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 58px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+    }
+
+    .section-description {
+      max-width: 520px;
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .carousel {
+      position: relative;
+      width: min(680px, 100%);
+      height: 390px;
+      margin: 55px auto 0;
+      perspective: 1200px;
+    }
+
+    .card-stack {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .certificate-card {
+      position: absolute;
+      width: min(470px, calc(100% - 70px));
+      min-height: 285px;
+      padding: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.6), transparent 58%),
+        var(--card);
+      box-shadow: 0 24px 65px var(--shadow);
+      text-align: left;
+      transform-origin: center center;
+      transition:
+        transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 700ms ease,
+        filter 700ms ease,
+        box-shadow 350ms ease,
+        border-color 350ms ease;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .certificate-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.75) 45%,
+        transparent 70%
+      );
+      transform: translateX(-100%);
+    }
+
+    .certificate-card:hover {
+      border-color: rgba(196, 169, 154, 0.9);
+      box-shadow:
+        0 30px 75px rgba(81, 76, 72, 0.18),
+        0 0 0 1px rgba(196, 169, 154, 0.12);
+    }
+
+    .certificate-card:hover::before {
+      opacity: 1;
+      animation: shine 900ms ease;
+    }
+
+    @keyframes shine {
+      from { transform: translateX(-100%); }
+      to   { transform: translateX(100%); }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 28px;
+    }
+
+    .certificate-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgba(196, 169, 154, 0.42);
+      border-radius: 15px;
+      background: var(--sage);
+      color: var(--charcoal);
+      font-size: 23px;
+      transition:
+        transform 350ms ease,
+        background 350ms ease;
+    }
+
+    .certificate-card:hover .certificate-icon {
+      transform: rotate(-7deg) scale(1.06);
+      background: var(--mauve);
+    }
+
+    .certificate-label {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: rgba(216, 221, 209, 0.3);
+      color: #746C66;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .certificate-card h2 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    .certificate-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 27px;
+      padding-top: 17px;
+      border-top: 1px solid var(--border);
+      color: #766F69;
+      font-size: 12px;
+    }
+
+    .card-footer span:last-child {
+      color: #8A7469;
+      transition: color 250ms ease;
+    }
+
+    .certificate-card:hover .card-footer span:last-child {
+      color: var(--charcoal);
+    }
+
+    /* Stacked card positions */
+    .certificate-card[data-position="0"] {
+      z-index: 5;
+      opacity: 1;
+      filter: none;
+      transform: translateX(0) translateY(0) rotate(0) scale(1);
+    }
+
+    .certificate-card[data-position="1"] {
+      z-index: 4;
+      opacity: 0.78;
+      filter: saturate(0.75);
+      transform: translateX(135px) translateY(13px) rotate(7deg) scale(0.88);
+    }
+
+    .certificate-card[data-position="2"] {
+      z-index: 3;
+      opacity: 0.52;
+      filter: saturate(0.6);
+      transform: translateX(-135px) translateY(25px) rotate(-7deg) scale(0.78);
+    }
+
+    .certificate-card[data-position="3"] {
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(0) translateY(70px) scale(0.65);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .carousel-button {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid rgba(81, 76, 72, 0.2);
+      border-radius: 50%;
+      background: rgba(251, 248, 242, 0.65);
+      color: var(--charcoal);
+      font-size: 21px;
+      cursor: pointer;
+      transition:
+        transform 250ms ease,
+        background 250ms ease,
+        border-color 250ms ease,
+        box-shadow 250ms ease;
+    }
+
+    .carousel-button:hover {
+      transform: translateY(-3px);
+      border-color: var(--clay);
+      background: var(--sage);
+      box-shadow: 0 8px 20px rgba(81, 76, 72, 0.1);
+    }
+
+    .carousel-button:active {
+      transform: scale(0.94);
+    }
+
+    .carousel-counter {
+      min-width: 70px;
+      color: var(--muted);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .carousel-counter strong {
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    .hint {
+      margin-top: 22px;
+      color: #91877F;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    @media (max-width: 600px) {
+      .carousel {
+        height: 350px;
+        margin-top: 38px;
+      }
+
+      .certificate-card {
+        width: calc(100% - 32px);
+        min-height: 270px;
+        padding: 23px;
+      }
+
+      .certificate-card h2 {
+        font-size: 21px;
+      }
+
+      .certificate-card[data-position="1"] {
+        transform: translateX(75px) translateY(14px) rotate(6deg) scale(0.84);
+      }
+
+      .certificate-card[data-position="2"] {
+        transform: translateX(-75px) translateY(24px) rotate(-6deg) scale(0.76);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="certificates-section">
+    <div class="eyebrow">Achievements</div>
+    <h1>Certificates</h1>
+    <p class="section-description">
+      A collection of milestones, skills, and experiences gathered along the way.
+    </p>
+
+    <section class="carousel" aria-label="Certificates carousel">
+      <div class="card-stack" id="cardStack">
+        <article class="certificate-card">
+          <div class="card-top">
+            <div class="certificate-icon">✦</div>
+            <span class="certificate-label">Development</span>
+          </div>
+          <h2>Web Development</h2>
+          <p>
+            Completed a practical course covering modern web technologies,
+            responsive layouts, and interactive user interfaces.
+          </p>
+          <div class="card-footer">
+            <span>Example Institution</span>
+            <span>View certificate ↗</span>
+          </div>
+        </article>
+
+        <article class="certificate-card">
+          <div class="card-top">
+            <div class="certificate-icon">⌘</div>
+            <span class="certificate-label">Programming</span>
+          </div>
+          <h2>Python Programming</h2>
+          <p>
+            Demonstrated foundational programming skills, problem-solving,
+            and the use of Python for practical tasks.
+          </p>
+          <div class="card-footer">
+            <span>Example Institution</span>
+            <span>View certificate ↗</span>
+          </div>
+        </article>
+
+        <article class="certificate-card">
+          <div class="card-top">
+            <div class="certificate-icon">◈</div>
+            <span class="certificate-label">Artificial Intelligence</span>
+          </div>
+          <h2>Machine Learning</h2>
+          <p>
+            Explored machine learning concepts, model training, and
+            introductory techniques for data-driven applications.
+          </p>
+          <div class="card-footer">
+            <span>Example Institution</span>
+            <span>View certificate ↗</span>
+          </div>
+        </article>
+
+        <article class="certificate-card">
+          <div class="card-top">
+            <div class="certificate-icon">◎</div>
+            <span class="certificate-label">Achievement</span>
+          </div>
+          <h2>Technical Achievement</h2>
+          <p>
+            Recognized for completing a technical project and applying
+            practical skills to solve a real-world problem.
+          </p>
+          <div class="card-footer">
+            <span>Example Institution</span>
+            <span>View certificate ↗</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="carousel-controls">
+      <button class="carousel-button" id="previousButton" aria-label="Previous certificate">
+        &#8592;
+      </button>
+
+      <div class="carousel-counter">
+        <strong id="currentNumber">01</strong> / <span id="totalNumber">04</span>
+      </div>
+
+      <button class="carousel-button" id="nextButton" aria-label="Next certificate">
+        &#8594;
+      </button>
+    </div>
+
+    <p class="hint">Cards rotate automatically · Hover to pause and explore</p>
+  </main>
+
+  <script>
+    const stack = document.getElementById("cardStack");
+    const cards = Array.from(stack.querySelectorAll(".certificate-card"));
+    const previousButton = document.getElementById("previousButton");
+    const nextButton = document.getElementById("nextButton");
+    const currentNumber = document.getElementById("currentNumber");
+    const totalNumber = document.getElementById("totalNumber");
+    const carousel = document.querySelector(".carousel");
+
+    let activeIndex = 0;
+    let autoplay;
+
+    totalNumber.textContent = String(cards.length).padStart(2, "0");
+
+    function updateCards() {
+      cards.forEach((card, index) => {
+        const position = (index - activeIndex + cards.length) % cards.length;
+        card.dataset.position = position;
+        card.setAttribute("aria-hidden", position === 0 ? "false" : "true");
+      });
+
+      currentNumber.textContent = String(activeIndex + 1).padStart(2, "0");
+    }
+
+    function nextCard() {
+      activeIndex = (activeIndex + 1) % cards.length;
+      updateCards();
+    }
+
+    function previousCard() {
+      activeIndex = (activeIndex - 1 + cards.length) % cards.length;
+      updateCards();
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      autoplay = setInterval(nextCard, 3500);
+    }
+
+    function stopAutoplay() {
+      clearInterval(autoplay);
+    }
+
+    nextButton.addEventListener("click", () => {
+      nextCard();
+      startAutoplay();
+    });
+
+    previousButton.addEventListener("click", () => {
+      previousCard();
+      startAutoplay();
+    });
+
+    carousel.addEventListener("mouseenter", stopAutoplay);
+    carousel.addEventListener("mouseleave", startAutoplay);
+    carousel.addEventListener("focusin", stopAutoplay);
+    carousel.addEventListener("focusout", startAutoplay);
+
+    updateCards();
+    startAutoplay();
+  </script>
+</body>
+</html>
