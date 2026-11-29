@@ -1,913 +1,245 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interactive Neural Network — Portfolio</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --blue: #4968ff;
-  --blue-dark: #4057d8;
-  --lavender: #b8acde;
-  --bg: #f5f6fc;
-  --text: #171923;
-  --muted: #737b8e;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  font-family: 'Outfit', sans-serif;
-  color: var(--text);
-  background: var(--bg);
-  overflow-x: hidden;
-}
-
-/* =========================
-   BACKGROUND
-========================= */
-
-#network {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.background {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-
-  background:
-    radial-gradient(
-      ellipse at 15% 20%,
-      rgba(73, 104, 255, 0.065),
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse at 85% 75%,
-      rgba(184, 172, 222, 0.16),
-      transparent 50%
-    ),
-    var(--bg);
-}
-
-.grid {
-  position: absolute;
-  inset: 0;
-
-  background-image:
-    linear-gradient(
-      rgba(73, 104, 255, 0.035) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(73, 104, 255, 0.035) 1px,
-      transparent 1px
-    );
-
-  background-size: 50px 50px;
-
-  mask-image: linear-gradient(
-    to bottom,
-    black,
-    transparent 95%
-  );
-}
-
-/* =========================
-   CUSTOM CURSOR
-========================= */
-
-.custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-
-  width: 0;
-  height: 0;
-
-  z-index: 99999;
-  pointer-events: none;
-
-  opacity: 0;
-  will-change: transform;
-}
-
-.cursor-dot {
-  position: absolute;
-
-  width: 7px;
-  height: 7px;
-
-  top: -3.5px;
-  left: -3.5px;
-
-  border-radius: 50%;
-  background: var(--blue);
-
-  box-shadow:
-    0 0 12px rgba(73, 104, 255, 0.5);
-}
-
-.cursor-ring {
-  position: absolute;
-
-  width: 34px;
-  height: 34px;
-
-  top: -17px;
-  left: -17px;
-
-  border: 1px solid rgba(73, 104, 255, 0.55);
-  border-radius: 50%;
-
-  transition:
-    width 0.25s ease,
-    height 0.25s ease,
-    top 0.25s ease,
-    left 0.25s ease,
-    border-color 0.25s ease,
-    background 0.25s ease;
-}
-
-.custom-cursor.hovering .cursor-ring {
-  width: 48px;
-  height: 48px;
-
-  top: -24px;
-  left: -24px;
-
-  border-color: var(--blue);
-  background: rgba(73, 104, 255, 0.04);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  body,
-  body * {
-    cursor: none !important;
-  }
-}
-
-@media (hover: none), (pointer: coarse) {
-  .custom-cursor {
-    display: none;
-  }
-}
-
-/* =========================
-   TECHNICAL LABELS
-========================= */
-
-.system-label {
-  position: fixed;
-  z-index: 1;
-
-  font-family: monospace;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  line-height: 1.8;
-
-  color: rgba(73, 104, 255, 0.55);
-  pointer-events: none;
-}
-
-.label-top {
-  top: 28px;
-  left: 32px;
-}
-
-.label-bottom {
-  bottom: 28px;
-  right: 32px;
-  text-align: right;
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.status::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-
-  background: #20b889;
-  border-radius: 50%;
-
-  box-shadow: 0 0 8px rgba(32, 184, 137, 0.4);
-}
-
-/* =========================
-   DEMO CONTENT
-========================= */
-
-main {
-  position: relative;
-  z-index: 2;
-}
-
-.hero {
-  min-height: 100vh;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  text-align: center;
-  padding: 100px 24px;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  color: var(--muted);
-  font-size: 14px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-
-  margin-bottom: 25px;
-}
-
-.eyebrow span {
-  width: 9px;
-  height: 9px;
-
-  background: #20b889;
-  border-radius: 50%;
-
-  box-shadow: 0 0 0 6px rgba(32, 184, 137, 0.1);
-}
-
-h1 {
-  font-size: clamp(75px, 12vw, 150px);
-  line-height: 0.92;
-
-  font-weight: 800;
-  letter-spacing: -7px;
-
-  margin-bottom: 35px;
-}
-
-h1 span {
-  color: var(--blue);
-}
-
-.description {
-  max-width: 850px;
-
-  font-size: clamp(18px, 2.2vw, 25px);
-  line-height: 1.8;
-
-  color: var(--muted);
-}
-
-.description strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 16px;
-
-  margin-top: 40px;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-
-  padding: 17px 28px;
-  border-radius: 50px;
-
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.button:hover {
-  transform: translateY(-4px);
-}
-
-.primary {
-  color: white;
-  background: var(--blue);
-
-  box-shadow:
-    0 10px 30px rgba(73, 104, 255, 0.2);
-}
-
-.primary:hover {
-  box-shadow:
-    0 15px 40px rgba(73, 104, 255, 0.3);
-}
-
-.secondary {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(73, 104, 255, 0.15);
-}
-
-/* =========================
-   SECOND SECTION
-========================= */
-
-.section {
-  min-height: 75vh;
-  padding: 120px 10%;
-}
-
-.section-label {
-  font-family: monospace;
-  color: var(--blue);
-  font-size: 12px;
-  letter-spacing: 2px;
-
-  margin-bottom: 24px;
-}
-
-.section h2 {
-  max-width: 800px;
-
-  font-size: clamp(38px, 6vw, 75px);
-  line-height: 1.1;
-  letter-spacing: -3px;
-}
-
-.section p {
-  max-width: 600px;
-  margin-top: 24px;
-
-  color: var(--muted);
-  font-size: 20px;
-  line-height: 1.8;
-}
-
-@media (max-width: 600px) {
-  h1 {
-    letter-spacing: -4px;
-  }
-
-  .hero {
-    padding: 80px 20px;
-  }
-
-  .eyebrow {
-    font-size: 11px;
-    letter-spacing: 2px;
-  }
-
-  .system-label {
-    font-size: 8px;
-  }
-
-  .label-top {
-    top: 15px;
-    left: 15px;
-  }
-
-  .label-bottom {
-    bottom: 15px;
-    right: 15px;
-  }
-
-  .section {
-    padding: 80px 24px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Particle Background</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Outfit", system-ui, sans-serif;
+      color: #29283b;
+      background: #f7f7fb;
+    }
+
+    #particle-field {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .demo-content {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 18px;
+      padding: 32px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .demo-content h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      letter-spacing: -0.06em;
+    }
+
+    .demo-content p {
+      max-width: 500px;
+      margin: 0;
+      color: #77768c;
+      line-height: 1.7;
+    }
+
+    .hint {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border: 1px solid #deddf0;
+      border-radius: 999px;
+      color: #77768c;
+      font-size: 13px;
+      background: rgb(255 255 255 / 65%);
+    }
+  </style>
 </head>
-
 <body>
-
-<!-- BACKGROUND -->
-<div class="background">
-  <div class="grid"></div>
-</div>
-
-<canvas id="network"></canvas>
-
-<!-- CUSTOM CURSOR -->
-<div class="custom-cursor" id="customCursor">
-  <div class="cursor-dot"></div>
-  <div class="cursor-ring"></div>
-</div>
-
-<!-- TECHNICAL LABELS -->
-<div class="system-label label-top">
-  NEURAL NETWORK // 01<br>
-  <span class="status">SYSTEM ONLINE</span>
-</div>
-
-<div class="system-label label-bottom">
-  <span id="nodeCount">00</span> PARTICLES<br>
-  CONNECTIONS: ACTIVE
-</div>
-
-<!-- PORTFOLIO CONTENT -->
-<main>
-
-  <section class="hero">
-
-    <div class="eyebrow">
-      <span></span>
-      B.Tech CSE Student
-    </div>
-
-    <h1>
-      Tarun<br>
-      <span>Bonu.</span>
-    </h1>
-
-    <p class="description">
-      I build <strong>thoughtful digital experiences</strong>
-      and intelligent systems — bringing together software
-      engineering, AI, and design.
-    </p>
-
-    <div class="buttons">
-
-      <a href="#projects" class="button primary">
-        Explore my work ↘
-      </a>
-
-      <a href="#projects" class="button secondary">
-        View Projects ↗
-      </a>
-
-    </div>
-
-  </section>
-
-  <section class="section" id="projects">
-
-    <div class="section-label">
-      01 / SELECTED WORK
-    </div>
-
-    <h2>
-      Engineering ideas into digital experiences.
-    </h2>
-
-    <p>
-      A collection of projects exploring software engineering,
-      intelligent systems, and creative technology.
-    </p>
-
-  </section>
-
-</main>
-
-<script>
-(() => {
-
-  const canvas = document.getElementById("network");
-  const ctx = canvas.getContext("2d");
-
-  const cursor = document.getElementById("customCursor");
-  const nodeCountLabel = document.getElementById("nodeCount");
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  const mobile = window.matchMedia(
-    "(max-width: 768px)"
-  ).matches;
-
-  const PARTICLE_COUNT = mobile ? 55 : 100;
-  const CONNECTION_DISTANCE = mobile ? 95 : 125;
-  const MOUSE_DISTANCE = mobile ? 115 : 180;
-
-  let width = 0;
-  let height = 0;
-
-  let particles = [];
-  let animationFrame = null;
-  let lastTime = 0;
-
-  const mouse = {
-    x: -1000,
-    y: -1000,
-    active: false
-  };
-
-  /* =========================
-     CUSTOM CURSOR
-  ========================= */
-
-  let cursorX = -100;
-  let cursorY = -100;
-
-  let targetX = -100;
-  let targetY = -100;
-
-  let cursorVisible = false;
-  let cursorAnimationFrame = null;
-
-  function updateCursor() {
-
-    if (cursorVisible) {
-
-      cursorX += (targetX - cursorX) * 0.2;
-      cursorY += (targetY - cursorY) * 0.2;
-
-      cursor.style.transform =
-        `translate3d(${cursorX}px, ${cursorY}px, 0)`;
-
-    }
-
-    cursorAnimationFrame =
-      requestAnimationFrame(updateCursor);
-  }
-
-  function handlePointerMove(event) {
-
-    if (event.pointerType === "touch") return;
-
-    targetX = event.clientX;
-    targetY = event.clientY;
-
-    mouse.x = event.clientX;
-    mouse.y = event.clientY;
-    mouse.active = true;
-
-    if (!cursorVisible) {
-
-      cursorX = targetX;
-      cursorY = targetY;
-
-      cursorVisible = true;
-      cursor.style.opacity = "1";
-
-    }
-
-  }
-
-  function hideCursor() {
-
-    mouse.active = false;
-
-    cursorVisible = false;
-    cursor.style.opacity = "0";
-
-  }
-
-  window.addEventListener("pointermove", handlePointerMove);
-  window.addEventListener("pointerleave", hideCursor);
-
-  /* =========================
-     CURSOR HOVER EFFECT
-  ========================= */
-
-  document.querySelectorAll("a, button").forEach(element => {
-
-    element.addEventListener("pointerenter", () => {
-      cursor.classList.add("hovering");
-    });
-
-    element.addEventListener("pointerleave", () => {
-      cursor.classList.remove("hovering");
-    });
-
-  });
-
-  /* =========================
-     CREATE PARTICLES
-  ========================= */
-
-  function resize() {
-
-    const dpr = Math.min(
-      window.devicePixelRatio || 1,
-      2
-    );
-
-    width = window.innerWidth;
-    height = window.innerHeight;
-
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    createParticles();
-    draw();
-  }
-
-  function createParticles() {
-
-    particles = [];
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-
-      particles.push({
-
-        x: Math.random() * width,
-        y: Math.random() * height,
-
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-
-        radius: Math.random() * 1.5 + 1
-
+  <canvas id="particle-field"></canvas>
+
+  <main class="demo-content">
+    <h1>Tarun Bonu</h1>
+    <p>A living network of particles that responds to your movement.</p>
+    <div class="hint">Move to attract · Click to ripple · Drag to pull</div>
+  </main>
+
+  <script>
+    const canvas = document.querySelector("#particle-field");
+    const ctx = canvas.getContext("2d");
+
+    let width, height, particles = [];
+    let pointer = { x: -1000, y: -1000, down: false };
+    let ripples = [];
+
+    const colors = ["#8f9cf5", "#a7a0ed", "#7dc9d6", "#c0b6f3"];
+    const spacing = 42;
+    const attractionRadius = 190;
+    const connectionRadius = 115;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.min(420, Math.floor((width * height) / 1900));
+      particles = Array.from({ length: count }, () => {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+
+        return {
+          x, y,
+          homeX: x,
+          homeY: y,
+          vx: 0,
+          vy: 0,
+          size: 1 + Math.random() * 1.5,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
       });
-
     }
 
-    nodeCountLabel.textContent = particles.length;
+    function addRipple(x, y) {
+      ripples.push({ x, y, radius: 0, alpha: 0.65 });
+    }
 
-  }
+    function updateParticles() {
+      for (const p of particles) {
+        const dx = pointer.x - p.x;
+        const dy = pointer.y - p.y;
+        const distance = Math.hypot(dx, dy) || 1;
 
-  /* =========================
-     MOVE PARTICLES
-  ========================= */
+        if (distance < attractionRadius) {
+          const force = (1 - distance / attractionRadius) * 0.16;
 
-  function updateParticles() {
-
-    if (reducedMotion) return;
-
-    particles.forEach(p => {
-
-      p.x += p.vx;
-      p.y += p.vy;
-
-      if (p.x < 0 || p.x > width) p.vx *= -1;
-      if (p.y < 0 || p.y > height) p.vy *= -1;
-
-      p.x = Math.max(0, Math.min(width, p.x));
-      p.y = Math.max(0, Math.min(height, p.y));
-
-    });
-
-  }
-
-  /* =========================
-     CONNECT PARTICLES
-  ========================= */
-
-  function drawConnections() {
-
-    for (let i = 0; i < particles.length; i++) {
-
-      const a = particles[i];
-
-      for (let j = i + 1; j < particles.length; j++) {
-
-        const b = particles[j];
-
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-
-        const distance = Math.hypot(dx, dy);
-
-        if (distance < CONNECTION_DISTANCE) {
-
-          const opacity =
-            (1 - distance / CONNECTION_DISTANCE) * 0.22;
-
-          ctx.beginPath();
-
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-
-          ctx.strokeStyle =
-            `rgba(73, 104, 255, ${opacity})`;
-
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-
+          if (pointer.down) {
+            // While dragging, pull nearby particles toward the pointer.
+            p.vx += (dx / distance) * force * 1.8;
+            p.vy += (dy / distance) * force * 1.8;
+          } else {
+            // Otherwise, particles gently follow the cursor.
+            p.vx += (dx / distance) * force * 0.55;
+            p.vy += (dy / distance) * force * 0.55;
+          }
         }
 
-      }
+        // Return particles toward their original positions.
+        p.vx += (p.homeX - p.x) * 0.003;
+        p.vy += (p.homeY - p.y) * 0.003;
 
+        p.vx *= 0.94;
+        p.vy *= 0.94;
+        p.x += p.vx;
+        p.y += p.vy;
+      }
     }
 
-  }
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
 
-  /* =========================
-     CONNECT CURSOR TO PARTICLES
-  ========================= */
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const distance = Math.hypot(dx, dy);
 
-  function drawCursorConnections() {
+          if (distance < connectionRadius) {
+            const alpha = (1 - distance / connectionRadius) * 0.22;
+            ctx.strokeStyle = `rgba(125, 139, 224, ${alpha})`;
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
 
-    if (!mouse.active) return;
+    function drawRipples() {
+      ripples = ripples.filter(ripple => ripple.alpha > 0.01);
 
-    particles.forEach(p => {
-
-      const dx = mouse.x - p.x;
-      const dy = mouse.y - p.y;
-
-      const distance = Math.hypot(dx, dy);
-
-      if (distance < MOUSE_DISTANCE) {
-
-        const opacity =
-          1 - distance / MOUSE_DISTANCE;
-
-        // Connection line
+      for (const ripple of ripples) {
+        ripple.radius += 3.2;
+        ripple.alpha *= 0.965;
 
         ctx.beginPath();
-
-        ctx.moveTo(mouse.x, mouse.y);
-        ctx.lineTo(p.x, p.y);
-
-        ctx.strokeStyle =
-          `rgba(73, 104, 255, ${opacity * 0.75})`;
-
-        ctx.lineWidth = 1.2;
+        ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(139, 132, 232, ${ripple.alpha})`;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
 
-        // Highlight nearby particles
+        // The ripple gives nearby particles a small outward push.
+        for (const p of particles) {
+          const dx = p.x - ripple.x;
+          const dy = p.y - ripple.y;
+          const distance = Math.hypot(dx, dy) || 1;
 
+          if (Math.abs(distance - ripple.radius) < 12) {
+            p.vx += (dx / distance) * 0.45;
+            p.vy += (dy / distance) * 0.45;
+          }
+        }
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      updateParticles();
+      drawConnections();
+      drawRipples();
+
+      for (const p of particles) {
         ctx.beginPath();
-
-        ctx.arc(
-          p.x,
-          p.y,
-          p.radius + 2,
-          0,
-          Math.PI * 2
-        );
-
-        ctx.fillStyle =
-          `rgba(73, 104, 255, ${opacity * 0.18})`;
-
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
         ctx.fill();
-
       }
 
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+
+    window.addEventListener("pointermove", event => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
     });
 
-  }
-
-  /* =========================
-     DRAW PARTICLES
-  ========================= */
-
-  function drawParticles() {
-
-    particles.forEach(p => {
-
-      ctx.beginPath();
-
-      ctx.arc(
-        p.x,
-        p.y,
-        p.radius,
-        0,
-        Math.PI * 2
-      );
-
-      ctx.fillStyle = "#4968ff";
-      ctx.fill();
-
+    window.addEventListener("pointerdown", event => {
+      pointer.down = true;
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      addRipple(pointer.x, pointer.y);
     });
 
-  }
+    window.addEventListener("pointerup", () => {
+      pointer.down = false;
+    });
 
-  /* =========================
-     RENDER
-  ========================= */
+    window.addEventListener("pointerleave", () => {
+      pointer.down = false;
+      pointer.x = -1000;
+      pointer.y = -1000;
+    });
 
-  function draw() {
-
-    ctx.clearRect(0, 0, width, height);
-
-    updateParticles();
-
-    drawConnections();
-
-    drawCursorConnections();
-
-    drawParticles();
-
-  }
-
-  function animate(time) {
-
-    if (document.hidden) {
-      animationFrame = null;
-      return;
-    }
-
-    const delta = Math.min(
-      time - lastTime || 16,
-      50
-    );
-
-    lastTime = time;
-
-    draw(delta);
-
-    animationFrame = requestAnimationFrame(animate);
-
-  }
-
-  function startAnimation() {
-
-    if (!animationFrame && !reducedMotion) {
-
-      lastTime = 0;
-
-      animationFrame = requestAnimationFrame(animate);
-
-    }
-
-  }
-
-  function stopAnimation() {
-
-    cancelAnimationFrame(animationFrame);
-
-    animationFrame = null;
-
-  }
-
-  /* =========================
-     PERFORMANCE
-  ========================= */
-
-  window.addEventListener("resize", resize);
-
-  document.addEventListener("visibilitychange", () => {
-
-    if (document.hidden) {
-
-      stopAnimation();
-
-      cancelAnimationFrame(cursorAnimationFrame);
-      cursorAnimationFrame = null;
-
-    } else {
-
-      startAnimation();
-
-      if (!cursorAnimationFrame) {
-        updateCursor();
-      }
-
-    }
-
-  });
-
-  resize();
-
-  if (reducedMotion) {
+    resize();
     draw();
-  } else {
-    startAnimation();
-    updateCursor();
-  }
-
-})();
-</script>
-
+  </script>
 </body>
 </html>

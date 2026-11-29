@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f9fc">
+
+  <title>Contact | Tarun Bonu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #385cff;
+      --blue-light: #edf0ff;
+      --ink: #11141c;
+      --muted: #737b8c;
+      --border: rgba(56, 92, 255, 0.12);
+      --surface: rgba(255, 255, 255, 0.76);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #f8f9fc;
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* CONTACT SECTION */
+
+    .contact {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      padding: 100px 7%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          ellipse at 90% 10%,
+          rgba(56, 92, 255, 0.07),
+          transparent 40%
+        ),
+        radial-gradient(
+          ellipse at 10% 90%,
+          rgba(139, 126, 255, 0.06),
+          transparent 45%
+        ),
+        #f8f9fc;
+    }
+
+    /* Decorative background shapes */
+
+    .contact::before,
+    .contact::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 50%;
+    }
+
+    .contact::before {
+      width: 450px;
+      height: 450px;
+      top: -300px;
+      right: -150px;
+      background: rgba(218, 224, 255, 0.3);
+    }
+
+    .contact::after {
+      width: 500px;
+      height: 500px;
+      bottom: -400px;
+      left: -250px;
+      background: rgba(224, 220, 255, 0.35);
+    }
+
+    .contact-container {
+      width: 100%;
+      max-width: 1450px;
+      margin: 0 auto;
+
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    /* LEFT CONTENT */
+
+    .contact-left {
+      max-width: 700px;
+    }
+
+    .contact-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      margin-bottom: 35px;
+
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .contact-eyebrow::before {
+      content: "";
+      width: 35px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    .contact-title {
+      font-size: clamp(58px, 6vw, 94px);
+      font-weight: 800;
+      line-height: 0.99;
+      letter-spacing: -4px;
+      color: var(--ink);
+    }
+
+    .contact-title span {
+      display: block;
+      color: var(--blue);
+    }
+
+    .contact-description {
+      max-width: 560px;
+      margin-top: 32px;
+
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.8;
+    }
+
+    /* AVAILABILITY */
+
+    .contact-availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+
+      margin-top: 35px;
+      padding: 12px 18px;
+
+      border: 1px solid rgba(56, 92, 255, 0.12);
+      border-radius: 50px;
+
+      background: rgba(255, 255, 255, 0.65);
+      color: #555e70;
+
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .availability-dot {
+      width: 9px;
+      height: 9px;
+      flex-shrink: 0;
+
+      border-radius: 50%;
+      background: #41bd91;
+    }
+
+    /* RIGHT CONTENT */
+
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+
+      width: 100%;
+      max-width: 650px;
+      margin-left: auto;
+    }
+
+    /* CONTACT CARDS */
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+
+      padding: 18px 22px;
+
+      border: 1px solid rgba(56, 92, 255, 0.09);
+      border-radius: 22px;
+
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgba(56, 70, 130, 0.04);
+
+      text-decoration: none;
+      color: var(--ink);
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+
+      border-color: rgba(56, 92, 255, 0.22);
+
+      box-shadow:
+        0 14px 30px rgba(56, 70, 130, 0.09);
+    }
+
+    .contact-card:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    /* CARD ICON */
+
+    .contact-icon {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 15px;
+      background: var(--blue-light);
+      color: var(--blue);
+
+      transition: background 0.25s ease;
+    }
+
+    .contact-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .contact-card:hover .contact-icon {
+      background: #e3e8ff;
+    }
+
+    /* CARD TEXT */
+
+    .contact-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .contact-label {
+      display: block;
+      margin-bottom: 6px;
+
+      color: #8b93a7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+
+      overflow-wrap: anywhere;
+    }
+
+    /* ARROW */
+
+    .contact-arrow {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 50%;
+      background: #f0f2ff;
+      color: var(--blue);
+
+      font-size: 20px;
+
+      transition: transform 0.25s ease;
+    }
+
+    .contact-card:hover .contact-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1050px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 55px;
+      }
+
+      .contact-left {
+        max-width: 750px;
+      }
+
+      .contact-right {
+        max-width: 700px;
+        margin-left: 0;
+      }
+
+      .contact-title {
+        font-size: clamp(60px, 9vw, 88px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .contact {
+        min-height: auto;
+        padding: 75px 22px;
+      }
+
+      .contact-container {
+        gap: 42px;
+      }
+
+      .contact-eyebrow {
+        margin-bottom: 26px;
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+
+      .contact-title {
+        font-size: clamp(48px, 12.5vw, 68px);
+        letter-spacing: -2.5px;
+      }
+
+      .contact-description {
+        margin-top: 25px;
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .contact-availability {
+        margin-top: 28px;
+        padding: 11px 15px;
+        font-size: 13px;
+      }
+
+      .contact-right {
+        gap: 14px;
+      }
+
+      .contact-card {
+        gap: 13px;
+        padding: 16px;
+        border-radius: 18px;
+      }
+
+      .contact-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 13px;
+      }
+
+      .contact-icon svg {
+        width: 23px;
+        height: 23px;
+      }
+
+      .contact-label {
+        font-size: 10px;
+        letter-spacing: 1.2px;
+      }
+
+      .contact-value {
+        font-size: 14px;
+      }
+
+      .contact-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 17px;
+      }
+    }
+
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .contact-card,
+      .contact-icon,
+      .contact-arrow {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="contact" id="contact">
+
+    <div class="contact-container">
+
+      <!-- LEFT: INTRODUCTION -->
+
+      <div class="contact-left">
+
+        <div class="contact-eyebrow">
+          Let's connect
+        </div>
+
+        <h1 class="contact-title">
+          Have an idea?
+          <span>Let's talk.</span>
+        </h1>
+
+        <p class="contact-description">
+          Whether it's a project, a creative idea, or a problem
+          worth solving, I'd love to hear about it.
+          Let's connect and build something meaningful.
+        </p>
+
+        <div class="contact-availability">
+          <span class="availability-dot"></span>
+          Open to collaboration and new ideas
+        </div>
+
+      </div>
+
+      <!-- RIGHT: CONTACT LINKS -->
+
+      <div class="contact-right">
+
+        <!-- EMAIL CARD -->
+
+        <a
+          class="contact-card"
+          href="mailto:tarunbonu547@gmail.com"
+          aria-label="Send an email to Tarun Bonu"
+        >
+
+          <div class="contact-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m3 7 9 6 9-6"/>
+            </svg>
+          </div>
+
+          <div class="contact-info">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">
+              tarunbonu547@gmail.com
+            </span>
+          </div>
+
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+
+        </a>
+
+        <!-- LINKEDIN CARD -->
+
+        <a
+          class="contact-card"
+          href="https://www.linkedin.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Connect with Tarun Bonu on LinkedIn"
+        >
+
+          <div class="contact-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M20.45 2H3.55C2.69 2 2 2.67 2 3.52v16.96c0 .85.69 1.52 1.55 1.52h16.9c.86 0 1.55-.67 1.55-1.52V3.52c0-.85-.69-1.52-1.55-1.52ZM7.93 18.5H4.98V9h2.95v9.5ZM6.45 7.7a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42ZM19 18.5h-2.94v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.77 1.2-1.77 2.44v4.7H9.81V9h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.98 0 3.54 1.96 3.54 4.5v5.22Z"/>
+            </svg>
+          </div>
+
+          <div class="contact-info">
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">
+              Connect with me
+            </span>
+          </div>
+
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
